@@ -1,6 +1,6 @@
 The _wbxml-stream_ project is mavenized so compiling is extremely easy. 
 
-Clone the project from github.
+* Clone the project from github.
 
     git clone https://github.com/rickyepoderi/wbxml-stream
 
