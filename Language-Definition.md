@@ -1,6 +1,6 @@
 The WBXML format specification assigns binary tokens (usually one byte per token) to different elements of a typical XML format (tags, attribute names and so on). So it can be said that like a XML uses a DTD or XSD to define a specific XM language the WBXML uses (besides) another definition. Here that definition will be called language definition. There are several WBXML language definitions like: SyncML (Synchronization Markup Language), WV (Wireless Village), Exchange ActiveSync (EAS), WML (Wireless Markup Language) and many more.
 
-So in order to parse and encode a WBXML format it is absolutely necessary a way of understanding, defining and loading the language. This packages does all of these things. The main ideas have been copied from libwbxml C implementation.
+So in order to parse and encode a WBXML format it is absolutely necessary a way of understanding, defining and loading the language. The _wbxml-atream_ project does all of these things. The main ideas have been copied from _libwbxml_ C implementation.
 
 The page [Example of a new Language](Example of a new Language) contains a working example of a new simple definition (obviously a dummy XML).
 
