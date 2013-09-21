@@ -37,7 +37,7 @@ Let's start with the definition, first of all the main properties are going to b
     wbxml.publicid=0x01
     #wbxml.xmlpublicidentifier=
     #wbxml.xmlurireference=
-    wbxml.rootelement=BOOKMARK
+    wbxml.rootelement=BOOKMARKS
     #wbxml.class=
 
 Cos it is a sample it receives the unknown public identifier and no FIP or url is set for the DTD. Now all the tags tokens should be defined, in a real definition these tags will be specified in some documentation but here it is supposed that all the tags are defined incrementally starting at 5 (5 is the first possible tag in WBXML) and in only one page (0):
