@@ -1,8 +1,13 @@
 The _wbxml-stream_ is a StAX implementation (for the moment only the XMLStreamReader and XMLStreamWriter are coded), so it is used exactly like any other StAX implementation. For example this is [the documentation for StAX in JavaEE 5](http://docs.oracle.com/javaee/5/tutorial/doc/bnbdv.html). Since JavaSE 6 StAX is part of the SE implementation as one of the ways for dealing with XML.
 
-The important thing is that with _wbxml-stream_ you can move from DOM to WBXML and vice-versa and even from objects to WBXML (using JAXB). Let's show some examples:
+The important thing is that with _wbxml-stream_ you can move from DOM to WBXML and vice-versa and even from objects to WBXML (using JAXB). There are some limitations:
 
-== Transforming from DOM to WBXML
+* Only XMLStreamReader and XMLStreamWriter classes are implemented. For the moment no XMLEventReader or XMLEventWriter are implemented, and neither the XMLOutputFactory or XMLInputFactory. The stream reader and writer should be created using the creator.
+* No JAXB classes are packed inside the library. If the library is going to be used for JAXB the corresponding DTD / XSD should be transformed (using XJC). In the testing part there are some classes for some languages but they are only used for testing the library and not packaged inside the final library.
+
+Let's show some examples:
+
+### Transforming from DOM to WBXML
 
 Here it is a simple example of how using the library to write a DOM document into a WBXML file.
 
@@ -25,7 +30,7 @@ Here it is a simple example of how using the library to write a DOM document int
     StAXResult staxResult = new StAXResult(xmlStreamWriter);
     xformer.transform(domSource, staxResult);
 
-== Read a WBXML file into a JAXB Object
+### Read a WBXML file into a JAXB Object
 
 Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into a JAXB object. Obviously the JAXB _Si_ class should be created using the _xjc_ command. This implementation does not give any JAXB classes for the definitions. Only some of them were created but only for testing purposes (the classes are in the testing part of the maven project). Here it is a example of reading the object from a WBXML file and then writing it to the standard output as XML.
 
@@ -40,4 +45,3 @@ Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into
     Marshaller marshaller = jc.createMarshaller();
     marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
     marshaller.marshal(obj, System.out);
-
