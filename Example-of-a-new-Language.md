@@ -157,6 +157,6 @@ And of course the result can be reverted using the **WbXml2Xml** command:
             <DESCRIPTION>The google mail page...</DESCRIPTION>
             <LINK>https://mail.google.com</LINK>
        </BOOKMARK>
-   </BOOKMARKS>
+    </BOOKMARKS>
 
 So the new definition is working.
