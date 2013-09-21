@@ -4,7 +4,7 @@ In order to understand the WBXML standard (very strange and weird) [it is docume
 
 At this moment the library is not distributed in binary format. It is early to distribute a complete version but it is suppose to work quite well (at least it works with all the samples that _libwbxml_ provides). So the only way of getting it is compiling from github.
 
-The progress of the project is commented inside my [blog](http://blogs.nologin.es/rickyepoderi/index.php?/categories/23-wbxml-stream).
+The progress of the project is commented [in my blog](http://blogs.nologin.es/rickyepoderi/index.php?/categories/23-wbxml-stream).
 
 ## Some informational links
 
