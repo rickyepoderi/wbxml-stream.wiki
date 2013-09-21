@@ -6,12 +6,13 @@ So in order to parse and encode a WBXML format it is absolutely necessary a way 
 
 A language definition is done using a simple properties file (it was thought like this cos it is absolutely simple and it does not depend on anything weird). The following keys are fixed keys used to define a language:
 
-wbxml.name: Compulsory key that is used to identify the language (should be unique among all languages, for example SyncML 1.1 or WV CSP 1.1
-wbxml.publicid: WBXML specification defines that a language should use a standard integer identifier (mb_u_int32 integer). This id is encoded at the begining of the document to know the language the doc is using (SyncML is for instance 0x0FD3). Although it is not absolutely compulsory it is very recommended (see next key).
-wbxml.xmlpublicidentifier: The XML FPI (Formal Public Identifier) which is used in the Doctype of any XML document. In this case is a String id which is defined in the DTD of the language (again SyncML uses //SYNCML//DTD SyncML 1.1//EN as FPI). WBXML specification let encode the language reference using this id if the previous integer id is unknown.
-wbxml.xmlurireference: Optional reference to the DTD that defines the XML structure of the language (usually the standard languages are defined using a DTD).
-wbxml.rootelement: The root element of the document. It is used in the WBXML to guess the language used if the definition is not given previously. It is compulsory to define this key. If the language uses namespaces the root element should be prefixed.
-wbxml.class: Optional key used when JAXB is used (this let us know how class represents the root element of the language).
+* **wbxml.name**: Compulsory key that is used to identify the language (should be unique among all languages, for example SyncML 1.1 or WV CSP 1.1
+* **wbxml.publicid**: WBXML specification defines that a language should use a standard integer identifier (mb_u_int32 integer). This id is encoded at the begining of the document to know the language the doc is using (SyncML is for instance 0x0FD3). Although it is not absolutely compulsory it is very recommended (see next key).
+* **wbxml.xmlpublicidentifier**: The XML FPI (Formal Public Identifier) which is used in the Doctype of any XML document. In this case is a String id which is defined in the DTD of the language (again SyncML uses //SYNCML//DTD SyncML 1.1//EN as FPI). WBXML specification let encode the language reference using this id if the previous integer id is unknown.
+* **wbxml.xmlurireference**: Optional reference to the DTD that defines the XML structure of the language (usually the standard languages are defined using a DTD).
+* **wbxml.rootelement**: The root element of the document. It is used in the WBXML to guess the language used if the definition is not given previously. It is compulsory to define this key. If the language uses namespaces the root element should be prefixed.
+* **wbxml.class**: Optional key used when JAXB is used (this let us know how class represents the root element of the language).
+
 Besides those fixed keys a WBXML language defines list of tokens to encode in binary a XML document. All those tokens are the following:
 
 ### Namespaces
