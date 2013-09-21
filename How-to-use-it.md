@@ -1,0 +1,43 @@
+The _wbxml-stream_ is a StAX implementation (for the moment only the XMLStreamReader and XMLStreamWriter are coded), so it is used exactly like any other StAX implementation. For example this is [the documentation for StAX in JavaEE 5](http://docs.oracle.com/javaee/5/tutorial/doc/bnbdv.html). Since JavaSE 6 StAX is part of the SE implementation as one of the ways for dealing with XML.
+
+The important thing is that with _wbxml-stream_ you can move from DOM to WBXML and vice-versa and even from objects to WBXML (using JAXB). Let's show some examples:
+
+== Transforming from DOM to WBXML
+
+Here it is a simple example of how using the library to write a DOM document into a WBXML file.
+
+    // read the XML using DOM
+    InputStream in = new FileInputStream("syncml-001.xml");
+    DocumentBuilderFactory domFact = DocumentBuilderFactory.newInstance();
+    domFact.setNamespaceAware(true);
+    domFact.setIgnoringElementContentWhitespace(true);
+    DocumentBuilder domBuilder = domFact.newDocumentBuilder();
+    Document doc = domBuilder.parse(in);
+    Element element = doc.getDocumentElement();
+    // locate the definition of the WBXML using the name
+    WbXmlDefinition definition = WbXmlInitialization.getDefinitionByName("SI 1.0");
+    // create the StAX stream writer using the definition
+    OutputStream out = new FileOutputStream("syncml-001.wbxml");
+    XMLStreamWriter xmlStreamWriter = new WbXmlStreamWriter(out, definition);
+    // create a transformer to convert DOM into StAX
+    Transformer xformer = TransformerFactory.newInstance().newTransformer();
+    Source domSource = new DOMSource(doc);
+    StAXResult staxResult = new StAXResult(xmlStreamWriter);
+    xformer.transform(domSource, staxResult);
+
+== Read a WBXML file into a JAXB Object
+
+Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into a JAXB object. Obviously the JAXB _Si_ class should be created using the _xjc_ command. This implementation does not give any JAXB classes for the definitions. Only some of them were created but only for testing purposes (the classes are in the testing part of the maven project). Here it is a example of reading the object from a WBXML file and then writing it to the standard output as XML.
+
+    // read the wbxml input file from a StAX stream
+    InputStream in = new FileInputStream("si-001.wbxml");
+    XmlStreamReader xmlStreamReader = new WbXmlStreamReader(in);
+    // create the object from the StAX stream reader
+    JAXBContext jc = JAXBContext.newInstance(Si.class);
+    Unmarshaller unmarshaller = jc.createUnmarshaller();
+    Si si = unmarshaller.unmarshal(xmlStreamReader);
+    // create a default marshaller for XML output
+    Marshaller marshaller = jc.createMarshaller();
+    marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
+    marshaller.marshal(obj, System.out);
+
