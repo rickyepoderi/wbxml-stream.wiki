@@ -2,10 +2,10 @@ The _wbxml-stream_ is a StAX implementation (for the moment only the XMLStreamRe
 
 The important thing is that with _wbxml-stream_ you can move from DOM to WBXML and vice-versa and even from objects to WBXML (using JAXB). There are some limitations:
 
-* Only XMLStreamReader and XMLStreamWriter classes are implemented. For the moment no XMLEventReader or XMLEventWriter are implemented, and neither the XMLOutputFactory or XMLInputFactory. The stream reader and writer should be created using the creator.
+* Only XMLStreamReader and XMLStreamWriter classes are implemented. For the moment no XMLEventReader or XMLEventWriter are implemented, and neither the XMLOutputFactory or XMLInputFactory. The stream reader and writer should be created using the constructors.
 * No JAXB classes are packed inside the library. If the library is going to be used for JAXB the corresponding DTD / XSD should be transformed (using XJC). In the testing part there are some classes for some languages but they are only used for testing the library and not packaged inside the final library.
 
-Let's show some examples:
+Let's show some examples.
 
 ### Transforming from DOM to WBXML
 
@@ -45,3 +45,5 @@ Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into
     Marshaller marshaller = jc.createMarshaller();
     marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
     marshaller.marshal(obj, System.out);
+
+
