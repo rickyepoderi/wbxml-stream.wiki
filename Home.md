@@ -7,5 +7,5 @@ At this moment the library is not distributed in binary format. It is early to d
 ## Some informational links
 
 * [Language Definition](wiki/Language Definition): In WBXML any tag or attribute of the XML is converted into a numeric token. So any new language needs a definition.
-* How to compile wbxml-stream from github.
+* [How to compile wbxml-stream from github](Compiling from github)
 * [How to use it](wiki/How to use it)
