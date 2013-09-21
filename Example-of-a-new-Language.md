@@ -41,7 +41,7 @@ Let's start with the definition, first of all the main properties are going to b
     wbxml.rootelement=BOOKMARK
     #wbxml.class=
 
-Cos it is a sample it receives the unknown public identifier and no FIP or url is set for the DTD. Now we have to define all the tags, in a real definition these tags will be defined somewhere but here it is supposed that all the tags are defined incrementally starting at 5 (5 is the first possible tag in wbxml) and in only one page (0):
+Cos it is a sample it receives the unknown public identifier and no FIP or url is set for the DTD. Now all the tags tokens should be defined, in a real definition these tags will be specified in some documentation but here it is supposed that all the tags are defined incrementally starting at 5 (5 is the first possible tag in WBXML) and in only one page (0):
 
     wbxml.tag.0.BOOKMARKS=0x05
     wbxml.tag.0.BOOKMARK=0x06
@@ -49,14 +49,14 @@ Cos it is a sample it receives the unknown public identifier and no FIP or url i
     wbxml.tag.0.DESCRIPTION=0x08
     wbxml.tag.0.LINK=0x09
 
-Note that all the tags are defined the attributes are defined. But we are going to assume that webmail category is a very common one. So the attribute CATEGORY="webmail" is going to be hardcoded. This is wbxml is just packed in one token which is the attribute and the value (it can be just a apart of them). This way the attribute definition is like the following:
+Then the attributes are defined. But it is going to be assumed that _webmail_ category is a very common one. So the attribute _CATEGORY="webmail"_ is going to be hardcoded. In WBXML just one token can pack the attribute and the starting part of the value (in our case it is all the value). This way the attribute definition is like the following:
 
     wbxml.attr.0.CATEGORY=0x05
     wbxml.attr.0.CATEGORY.webmail=0x06
     wbxml.attr.0.CATEGORY.webmail.value=webmail
     wbxml.attr.0.DATE=0x07
 
-Finally some extensions will be defined. Because all the links have some common parts, the extensions will define those typical strings:
+Finally some extensions are defined. Because all the links have some common parts, the extensions represent those typical strings:
 
     wbxml.ext.http=0x04
     wbxml.ext.http.value=http://
@@ -71,13 +71,17 @@ Finally some extensions will be defined. Because all the links have some common 
 
 And that is all. The new definition is complete. A properties file _wbxml.bookmark.properties_ with those keys and values is created and placed in directory _sample/bookmark/definition_ inside my home directory. This way if I invoke the **Xml2WbXml** command including my home in the classpath and redefining definitions path, only my new definition appears:
 
-    $ java -cp target/wbxml-stream-0.1.0.jar:/home/ricky -Des.rickyepoderi.wbxml.definition.path=sample/bookmark/definition es.rickyepoderi.wbxml.tools.Xml2WbXml
+    $ java -cp target/wbxml-stream-0.1.0.jar:/home/ricky \
+      -Des.rickyepoderi.wbxml.definition.path=sample/bookmark/definition \
+      es.rickyepoderi.wbxml.tools.Xml2WbXml
 
-So if we create a _sample.xml_ with the previous example it could be converted into WBXML.
+So if a _sample.xml_ file is created with the example presented before, it could be converted into WBXML.
 
-    $ java -cp target/wbxml-stream-0.1.0.jar:/home/ricky -Des.rickyepoderi.wbxml.definition.path=sample/bookmark/definition es.rickyepoderi.wbxml.tools.Xml2WbXml -d "Bookmark Sample" ~/sample.xml ~/sample.wbxml
+    $ java -cp target/wbxml-stream-0.1.0.jar:/home/ricky \
+      -Des.rickyepoderi.wbxml.definition.path=sample/bookmark/definition \
+      es.rickyepoderi.wbxml.tools.Xml2WbXml -d "Bookmark Sample" ~/sample.xml ~/sample.wbxml
 
-The WBXML file contains the following
+The WBXML file contains the following (bytes in hexa):
 
     03 - Version 1.3 of the WBXML
     01 - Unknown public id (as defined in the properties file)
@@ -139,7 +143,9 @@ The WBXML file contains the following
 
 And of course the result can be reverted using the **WbXml2Xml** command:
 
-    $ java -cp target/wbxml-stream-0.1.0.jar:/home/ricky -Des.rickyepoderi.wbxml.definition.path=sample/bookmark/definition es.rickyepoderi.wbxml.tools.WbXml2Xml -d "Bookmark Sample" ~/sample.wbxml -
+    $ java -cp target/wbxml-stream-0.1.0.jar:/home/ricky \
+      -Des.rickyepoderi.wbxml.definition.path=sample/bookmark/definition \
+      es.rickyepoderi.wbxml.tools.WbXml2Xml -d "Bookmark Sample" ~/sample.wbxml -
     <?xml version="1.0" encoding="UTF-8" standalone="no"?>
     <BOOKMARKS>
         <BOOKMARK CATEGORY="Programming" DATE="01/02/2013">
