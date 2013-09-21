@@ -2,6 +2,8 @@ The WBXML format specification assigns binary tokens (usually one byte per token
 
 So in order to parse and encode a WBXML format it is absolutely necessary a way of understanding, defining and loading the language. This packages does all of these things. The main ideas have been copied from libwbxml C implementation.
 
+The page [Example of a new Language](Example of a new Language) contains a working example of a new simple definition (obviously a dummy XML).
+
 ## Definition
 
 A language definition is done using a simple properties file (it was thought like this cos it is absolutely simple and it does not depend on anything weird). The following keys are fixed keys used to define a language:
