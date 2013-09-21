@@ -4,11 +4,11 @@ The _wbxml-stream_ project is mavenized so compiling is extremely easy.
 
     git clone https://github.com/rickyepoderi/wbxml-stream
 
-=== Enter into the project directory.
+### Enter into the project directory.
 
     cd wbxml-stream/
 
-=== Just package or install it.
+### Just package or install it.
 
     mvn package
 
