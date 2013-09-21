@@ -8,6 +8,7 @@ The progress of the project is commented inside my [blog](http://blogs.nologin.e
 
 ## Some informational links
 
-* [Language Definition](wiki/Language Definition): In WBXML any tag or attribute of the XML is converted into a numeric token. So any new language needs a definition.
-* [How to compile wbxml-stream from github](Compiling from github)
+* [Language Definition](wiki/Language Definition)
+* [Example of a new language definition](wiki/Example of a new Language)
+* [How to compile wbxml-stream from github](wiki/Compiling from github)
 * [How to use it](wiki/How to use it)
