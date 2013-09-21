@@ -12,7 +12,7 @@ The _wbxml-stream_ project is mavenized so compiling is extremely easy.
 
     mvn package
 
-After the compiling the testing part perform a lot of conversions in order to check the working of the last commits. ;-) The library is placed in _target/wbxml-stream-X.X.X.jar_.
+After the compilation the testing part performs a lot of conversions in order to check the last commits. ;-) The library is placed in the following file: _target/wbxml-stream-X.X.X.jar_.
 
 Enjoy!
 
