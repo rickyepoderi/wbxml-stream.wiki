@@ -1,5 +1,4 @@
-WBXML is a binary language that assigns numeric values for common tag and attribute names. So besides a DTD or XSD, in WBXML avery new language needs a definition of those numeric assignments. In the _wbxml-stream_ project the numeric values are assigned using a common java properties file. 
-
+WBXML is a binary language that assigns numeric values for common tag and attribute names. So besides a DTD or XSD, in WBXML every new language needs a definition of those numeric assignments. In the _wbxml-stream_ project the numeric values are assigned using a common java properties file. In order to check what is the syntax of a definition file check [this page](Language Definition).
 
 Then a sample new language definition will be added following the _wbxml-stream_ way. Obviously the new language is a completely invented one. Suppose the DTD of the language is the following:
 
