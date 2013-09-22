@@ -71,4 +71,4 @@ Finally the encoder class will convert all those classes in the real WBXML docum
 
 Remember that to understand why every tag of the _Si_ language is encoded in those tokens the definition is needed. Check [this page](Language definition) in order to understand how _wbxml-stream_ library manages and defines the language definitions.
 
-So the main idea under the library it is explained. There is a intermediate java representation of the WBXML document in memory. The stream reader and writer just use that representation to read or write (no the real WBXML binary file).
+So the main idea under the library it is explained. There is a intermediate java representation of the WBXML document in memory. The stream reader and writer just use that representation to read or write (no the real WBXML binary file), and the java intermediary classes are the ones who deals with the real binary file.
