@@ -11,6 +11,6 @@ The progress of the project is commented [in my blog](http://blogs.nologin.es/ri
 * [How it works](wiki/How it works)
 * [Language Definition](wiki/Language Definition)
 * [Example of a new language definition](wiki/Example of a new Language)
-* [The String Table and wbxml-stream](The String Table (STRTBL))
+* [The String Table and wbxml-stream](The String Table - STRTBL)
 * [How to compile wbxml-stream from github](wiki/Compiling from github)
 * [How to use it](wiki/How to use it)
