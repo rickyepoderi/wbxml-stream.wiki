@@ -56,7 +56,7 @@ Finally the encoder class will convert all those classes in the real WBXML docum
     00 - end STR_I
     85 - ".com/" attribute value
     03 - STR_I start
-    65 6d 61 69 6c 1f 31 32 33 2f 61 62 63 2e 77 6d 6c - "email/123/abc.wml"
+    65 6d 61 69 6c 2f 31 32 33 2f 61 62 63 2e 77 6d 6c - "email/123/abc.wml"
     00 - end STR_I
     10 - "si-expires" attribute
     c3 - OPAQUE start (the date is encoded with a opaque)
@@ -64,7 +64,7 @@ Finally the encoder class will convert all those classes in the real WBXML docum
     19 99 06 30 - "1999-06-30T00:00:00Z" in the opaque
     01 - end of attributes of "indication"
     03 - STR_I start (content of "indication")
-    6f 75 20 68 61 76 65 20 34 20 6e 65 77 20 65 6d 61 69 6c 73 - "You have 4 new emails"
+    59 6f 75 20 68 61 76 65 20 34 20 6e 65 77 20 65 6d 61 69 6c 73 - "You have 4 new emails"
     00 - end of STR_I
     01 - end of "indication"
     01 - end of "si"
