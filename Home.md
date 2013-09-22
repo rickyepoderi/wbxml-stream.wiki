@@ -8,6 +8,7 @@ The progress of the project is commented [in my blog](http://blogs.nologin.es/ri
 
 ## Some informational links
 
+* [How it works](wiki/How it works)
 * [Language Definition](wiki/Language Definition)
 * [Example of a new language definition](wiki/Example of a new Language)
 * [How to compile wbxml-stream from github](wiki/Compiling from github)
