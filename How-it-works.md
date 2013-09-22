@@ -40,31 +40,35 @@ As it can be seen, the intermediate representation has the version, definition a
 
 Finally the encoder class will convert all those classes in the real WBXML document. In this case the WBXML is not very large:
 
-03 - WBXML version 1.3
-05 - Public Id for "SI 1.0" language
-6a - The encoding is "UTF-8" (default)
-00 - No STRTBL is used (length zero)
-45 - "Si" element with contents and no attributes
-c6 - "indication" element with content and attributes
-0a - "created" attribute
-c3 - OPAQUE start (the date is encoded with a opaque)
-07 - length of the OPAQUE 7 bytes
-19 99 06 25 15 23 15 - "1999-06-25T15:23:15Z" in the opaque
-0d - "href=http://www." attribute
-03 - STR_I start
-78 79 7a - "xyz"
-00 - end STR_I
-85 - ".com/" attribute value
-03 - STR_I start
-65 6d 61 69 6c 1f 31 32 33 2f 61 62 63 2e 77 6d 6c - "email/123/abc.wml"
-00 - end STR_I
-10 - "si-expires" attribute
-c3 - OPAQUE start (the date is encoded with a opaque)
-04 - length of the OPAQUE 4 bytes
-19 99 06 30 - "1999-06-30T00:00:00Z" in the opaque
-01 - end of attributes of "indication"
-03 - STR_I start (content of "indication")
-6f 75 20 68 61 76 65 20 34 20 6e 65 77 20 65 6d 61 69 6c 73 - "You have 4 new emails"
-00 - end of STR_I
-01 - end of "indication"
-01 - end of "si"
+    03 - WBXML version 1.3
+    05 - Public Id for "SI 1.0" language
+    6a - The encoding is "UTF-8" (default)
+    00 - No STRTBL is used (length zero)
+    45 - "Si" element with contents and no attributes
+    c6 - "indication" element with content and attributes
+    0a - "created" attribute
+    c3 - OPAQUE start (the date is encoded with a opaque)
+    07 - length of the OPAQUE 7 bytes
+    19 99 06 25 15 23 15 - "1999-06-25T15:23:15Z" in the opaque
+    0d - "href=http://www." attribute
+    03 - STR_I start
+    78 79 7a - "xyz"
+    00 - end STR_I
+    85 - ".com/" attribute value
+    03 - STR_I start
+    65 6d 61 69 6c 1f 31 32 33 2f 61 62 63 2e 77 6d 6c - "email/123/abc.wml"
+    00 - end STR_I
+    10 - "si-expires" attribute
+    c3 - OPAQUE start (the date is encoded with a opaque)
+    04 - length of the OPAQUE 4 bytes
+    19 99 06 30 - "1999-06-30T00:00:00Z" in the opaque
+    01 - end of attributes of "indication"
+    03 - STR_I start (content of "indication")
+    6f 75 20 68 61 76 65 20 34 20 6e 65 77 20 65 6d 61 69 6c 73 - "You have 4 new emails"
+    00 - end of STR_I
+    01 - end of "indication"
+    01 - end of "si"
+
+Remember that to understand why every tag of the _Si_ language is encoded in those tokens the definition is needed. Check [this page](Language definition) in order to understand how _wbxml-stream_ library manages and defines the language definitions.
+
+So the main idea under the library it is explained. There is a intermediate java representation of the WBXML document in memory. The stream reader and writer just use that representation to read or write (no the real WBXML binary file).
