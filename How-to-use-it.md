@@ -115,7 +115,9 @@ Here it is a simple example of how using the library to write a DOM document int
     WbXmlDefinition definition = WbXmlInitialization.getDefinitionByName("SI 1.0");
     // create the StAX stream writer using the definition
     OutputStream out = new FileOutputStream("syncml-001.wbxml");
-    XMLStreamWriter xmlStreamWriter = new WbXmlStreamWriter(out, definition);
+    XMLOutputFactory fact = new WbXmlOutputFactory();
+    fact.setProperty(WbXmlOutputFactory.DEFINITION_PROPERTY, definition);
+    XMLStreamWriter xmlStreamWriter = fact.createXMLStreamWriter(out);
     // create a transformer to convert DOM into StAX
     Transformer xformer = TransformerFactory.newInstance().newTransformer();
     Source domSource = new DOMSource(doc);
@@ -128,7 +130,8 @@ Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into
 
     // read the wbxml input file from a StAX stream
     InputStream in = new FileInputStream("si-001.wbxml");
-    XmlStreamReader xmlStreamReader = new WbXmlStreamReader(in);
+    XMLInputFactory fact = new WbXmlInputFactory();
+    XMLStreamReader reader = fact.createXMLStreamReader(in);
     // create the object from the StAX stream reader
     JAXBContext jc = JAXBContext.newInstance(Si.class);
     Unmarshaller unmarshaller = jc.createUnmarshaller();
@@ -137,4 +140,3 @@ Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into
     Marshaller marshaller = jc.createMarshaller();
     marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
     marshaller.marshal(obj, System.out);
-
