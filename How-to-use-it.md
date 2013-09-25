@@ -71,8 +71,8 @@ But it can also be read using a loop that reads START_ELEMENTS and doing the sta
         reader.next();
     }
     Assert.assertTrue(foundSi);
-        Assert.assertTrue(foundIndication);
-        reader.close();
+    Assert.assertTrue(foundIndication);
+    reader.close();
 
 ### Writing a Si object using StAX into a ByteArray
 
