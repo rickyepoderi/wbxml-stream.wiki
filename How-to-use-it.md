@@ -48,7 +48,7 @@ The reading using nextTag method is more or less the following:
     Assert.assertEquals(type, XMLStreamConstants.END_ELEMENT);
     reader.close();
 
-But it can also be read using a loop that reads START_ELEMENTS and doing the staff:
+But it can also be read using a loop that reads START_ELEMENTS and does the staff (getting values, attributes and so on):
 
     XMLInputFactory f = new WbXmlInputFactory();
     XMLStreamReader reader = f.createXMLStreamReader(new FileInputStream("si-001.wbxml"));
