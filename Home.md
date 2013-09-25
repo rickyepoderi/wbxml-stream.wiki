@@ -15,4 +15,4 @@ The progress of the project is commented [in my blog](http://blogs.nologin.es/ri
 
 ## Versions
 
-* [Version 0.1.0](Version 0.1.0) (Sep 25 2013)
+* [Version 0.1.0](wiki/Version 0.1.0) (Sep 25 2013)
