@@ -76,6 +76,8 @@ But it can also be read using a loop that reads START_ELEMENTS and does the staf
 
 ### Writing a Si object using StAX into a ByteArray
 
+A simple example to write the Si (but in an Object) into a ByteArray:
+
     Indication indication = new Indication();
     indication.setCreated("1999-06-25T15:23:15Z");
     indication.setHref("http://www.xyz.com/email/123/abc.wml");
