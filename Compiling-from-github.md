@@ -12,6 +12,10 @@ The _wbxml-stream_ project is mavenized so compiling is extremely easy.
 
     mvn package
 
+### Javadoc
+
+    mvn javadoc:javadoc
+
 After the compilation the testing part performs a lot of conversions in order to check the last commits. ;-) The library is placed in the following file: _target/wbxml-stream-X.X.X.jar_.
 
 Enjoy!
