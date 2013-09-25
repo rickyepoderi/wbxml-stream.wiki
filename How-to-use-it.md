@@ -1,11 +1,103 @@
-The _wbxml-stream_ is a StAX implementation (for the moment only the XMLStreamReader and XMLStreamWriter are coded), so it is used exactly like any other StAX implementation. For example this is [the documentation for StAX in JavaEE 5](http://docs.oracle.com/javaee/5/tutorial/doc/bnbdv.html). Since JavaSE 6 StAX is part of the SE implementation as one of the ways for dealing with XML.
+The _wbxml-stream_ is a StAX implementation, so it is used exactly like any other StAX implementation. For example this is [the documentation for StAX in JavaEE 5](http://docs.oracle.com/javaee/5/tutorial/doc/bnbdv.html). Since JavaSE 6 StAX is part of the SE implementation as one of the ways for dealing with XML.
 
 The important thing is that with _wbxml-stream_ you can move from DOM to WBXML and vice-versa and even from objects to WBXML (using JAXB). There are some limitations:
 
-* Only XMLStreamReader and XMLStreamWriter classes are implemented. For the moment no XMLEventReader or XMLEventWriter are implemented, and neither the XMLOutputFactory or XMLInputFactory. The stream reader and writer should be created using the constructors.
+* The Reader classes (event and stream) do not return ATTRIBUTES. So please read them from the START_ELEMENT (no further implementation in JavaSE seems to require it).
 * No JAXB classes are packaged inside the library. If the library is going to be used for JAXB the corresponding DTD / XSD should be transformed (using XJC). In the testing part there are some classes for some languages but they are only used for testing the library and not packaged inside the final library.
 
 Let's show some examples.
+
+### Reading Si WBXML using StAX
+
+If we want to read the following XML but in WBXML:
+
+    <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+    <!DOCTYPE si PUBLIC "-//WAPFORUM//DTD SI 1.0//EN" "http://www.wapforum.org/DTD/si.dtd">
+    <si>
+      <indication created="1999-06-25T15:23:15Z" 
+                  href="http://www.xyz.com/email/123/abc.wml" 
+                  si-expires="1999-06-30T00:00:00Z">
+        You have 4 new emails
+      </indication>
+    </si>
+
+The reading using nextTag method is more or less the following:
+
+    XMLInputFactory f = new WbXmlInputFactory();
+    XMLStreamReader reader = f.createXMLStreamReader(in);
+    // read next tag
+    int type = reader.nextTag();
+    // it should be "si"
+    Assert.assertEquals(type, XMLStreamConstants.START_ELEMENT);
+    Assert.assertEquals(reader.getName().getLocalPart(), "si");
+    Assert.assertEquals(reader.getAttributeCount(), 0);
+    // read the next tag
+    type = reader.nextTag();
+    // it should be "indication"
+    Assert.assertEquals(type, XMLStreamConstants.START_ELEMENT);
+    Assert.assertEquals(reader.getName().getLocalPart(), "indication");
+    Assert.assertEquals(reader.getAttributeCount(), 3);
+    Assert.assertEquals(reader.getAttributeValue(null, "created"), "1999-06-25T15:23:15Z");
+    Assert.assertEquals(reader.getAttributeValue(null, "href"), "http://www.xyz.com/email/123/abc.wml");
+    Assert.assertEquals(reader.getAttributeValue(null, "si-expires"), "1999-06-30T00:00:00Z");
+    // read the element text and position to END "indication"
+    Assert.assertEquals(reader.getElementText(), "You have 4 new emails");
+    // read next tag
+    type = reader.nextTag();
+    // "si" end
+    Assert.assertEquals(type, XMLStreamConstants.END_ELEMENT);
+    reader.close();
+
+But it can also be read using a loop that reads START_ELEMENTS and doing the staff:
+
+    XMLInputFactory f = new WbXmlInputFactory();
+    XMLStreamReader reader = f.createXMLStreamReader(new FileInputStream(wbxmlFile));
+    boolean foundSi = false;
+    boolean foundIndication = false;
+    while (reader.hasNext()) {
+        if (reader.getEventType() == XMLStreamConstants.START_ELEMENT) {
+            if ("si".equals(reader.getLocalName())) {
+                foundSi = true;
+            } else if ("indication".equals(reader.getLocalName())) {
+                foundIndication = true;
+                Assert.assertEquals(reader.getAttributeCount(), 3);
+                Assert.assertEquals(reader.getAttributeValue(null, "created"), "1999-06-25T15:23:15Z");
+                Assert.assertEquals(reader.getAttributeValue(null, "href"), 
+                    "http://www.xyz.com/email/123/abc.wml");
+                Assert.assertEquals(reader.getAttributeValue(null, "si-expires"), "1999-06-30T00:00:00Z");
+                Assert.assertEquals(reader.getElementText(), "You have 4 new emails");
+            }
+        }
+        reader.next();
+    }
+    Assert.assertTrue(foundSi);
+        Assert.assertTrue(foundIndication);
+        reader.close();
+
+### Writing a Si object using StAX into a ByteArray
+
+    Indication indication = new Indication();
+    indication.setCreated("1999-06-25T15:23:15Z");
+    indication.setHref("http://www.xyz.com/email/123/abc.wml");
+    indication.setSiExpires("1999-06-30T00:00:00Z");
+    indication.setvalue("You have 4 new emails");
+    Si si = new Si();
+    si.setIndication(indication);
+    // write the "si" object
+    XMLOutputFactory fact = new WbXmlOutputFactory();
+    ByteArrayOutputStream bos = new ByteArrayOutputStream();
+    XMLStreamWriter xmlStreamWriter = fact.createXMLStreamWriter(bos);
+    xmlStreamWriter.writeStartDocument();
+    xmlStreamWriter.writeStartElement("si");
+    xmlStreamWriter.writeStartElement("indication");
+    xmlStreamWriter.writeAttribute("created", si.getIndication().getCreated());
+    xmlStreamWriter.writeAttribute("href", si.getIndication().getHref());
+    xmlStreamWriter.writeAttribute("si-expires", si.getIndication().getSiExpires());
+    xmlStreamWriter.writeCharacters(si.getIndication().getvalue());
+    xmlStreamWriter.writeEndElement();
+    xmlStreamWriter.writeEndElement();
+    xmlStreamWriter.writeEndDocument();
+    xmlStreamWriter.close();
 
 ### Transforming from DOM to WBXML
 
@@ -45,5 +137,4 @@ Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into
     Marshaller marshaller = jc.createMarshaller();
     marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
     marshaller.marshal(obj, System.out);
-
 
