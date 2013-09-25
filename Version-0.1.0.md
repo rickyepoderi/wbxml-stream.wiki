@@ -10,3 +10,5 @@ All the StAX needed classes are implemented (WbXmlStreamRreader, WbXmlStreamWrit
 * The JAXB classes for the default definitions are not included in the library. There are some (created from DTD files of the definition) but in the test part, which is not included in the final library. If you need JAXB please create your own classes (XJC).
 * The filtered readers in the WbXmlInputFactory throw unsupported exception (they are not implememted).
 
+Please submit bugs or questions using github.
+
