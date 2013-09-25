@@ -24,7 +24,7 @@ If we want to read the following XML but in WBXML:
 The reading using nextTag method is more or less the following:
 
     XMLInputFactory f = new WbXmlInputFactory();
-    XMLStreamReader reader = f.createXMLStreamReader(in);
+    XMLStreamReader reader = f.createXMLStreamReader(new FileInputStream("si-001.wbxml"));
     // read next tag
     int type = reader.nextTag();
     // it should be "si"
@@ -51,7 +51,7 @@ The reading using nextTag method is more or less the following:
 But it can also be read using a loop that reads START_ELEMENTS and doing the staff:
 
     XMLInputFactory f = new WbXmlInputFactory();
-    XMLStreamReader reader = f.createXMLStreamReader(new FileInputStream(wbxmlFile));
+    XMLStreamReader reader = f.createXMLStreamReader(new FileInputStream("si-001.wbxml"));
     boolean foundSi = false;
     boolean foundIndication = false;
     while (reader.hasNext()) {
