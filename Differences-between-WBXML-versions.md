@@ -71,6 +71,7 @@ zero = u_int8 // containing the value zero (0)
 
 changes:
 * charset added to the start element.
+* The body is added instead of being 1*content (this is very weird).
 * opaque added as a content.
 
 ### WBXML_VERSION_12 (SPEC-WBXML-19990616.pdf)
