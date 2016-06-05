@@ -15,5 +15,5 @@ The progress of the project is commented [in my blog](http://blogs.nologin.es/ri
 
 ## Versions
 
-* [Version 0.1.0](https://github.com/rickyepoderi/wbxml-stream/wiki/Version-0.1.0 (Sep 25 2013)
+* [Version 0.1.0](https://github.com/rickyepoderi/wbxml-stream/wiki/Version-0.1.0) (Sep 25 2013)
 * [Version 0.2.0](https://github.com/rickyepoderi/wbxml-stream/wiki/Version-0.2.0) (Jun 5 2016)
