@@ -1,4 +1,4 @@
-This page does a little summary for the four wbxml specification versions (1.0 - 1.3). It summarizes the differences between them in order to properly handle their differences inside the library. Version 0.1 of wbxml-stream only manages last version 1.3 (no special handling is done for other versions). Since version 0.2.0 the library lets you specify the version to manage and takes into the subtle differences between versions.
+This page does a little summary for the four wbxml specification versions (1.0 - 1.3). It summarizes the differences between them in order to properly handle their differences inside the library. Version 0.1 of wbxml-stream only manages last version 1.3 (no special handling is done for other versions). Since version 0.2.0 the library lets you specify the version to manage and takes into account the subtle differences between versions.
 
 ### WBXML_VERSION_10 (WBXML-30-Apr-98.pdf)
 
