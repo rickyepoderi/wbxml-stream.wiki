@@ -142,3 +142,29 @@ Because Java has the nice JAXB, you can use the StAX reader to read a WBXML into
     Marshaller marshaller = jc.createMarshaller();
     marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.TRUE);
     marshaller.marshal(obj, System.out);
+
+### Handling previous versions
+
+Since version 0.2.0 the _wbxml-stream_ library let you specify the version (WBXML version from 1.0 to 1.3) for encoding/writing. For example if you want to transform a SL 1.0 XML document to WBXML version 1.0 you can specify the version in the factory (new property). It is the same example than before but now you can add the _WbXmlOutputFactory.VERSION_PROPERTY_ to specify the output WBXML version.
+
+    // read the XML using DOM
+    InputStream in = new FileInputStream("sl-001.xml");
+    DocumentBuilderFactory domFact = DocumentBuilderFactory.newInstance();
+    domFact.setNamespaceAware(true);
+    domFact.setIgnoringElementContentWhitespace(true);
+    DocumentBuilder domBuilder = domFact.newDocumentBuilder();
+    Document doc = domBuilder.parse(in);
+    Element element = doc.getDocumentElement();
+    // locate the definition of the WBXML using the name
+    WbXmlDefinition definition = WbXmlInitialization.getDefinitionByName("SL 1.0");
+    // create the StAX stream writer using the definition
+    OutputStream out = new FileOutputStream("sl-001.wbxml");
+    XMLOutputFactory fact = new WbXmlOutputFactory();
+    fact.setProperty(WbXmlOutputFactory.DEFINITION_PROPERTY, definition);
+    fact.setProperty(WbXmlOutputFactory.VERSION_PROPERTY, WbXmlVerision.VERSION_1_0);
+    XMLStreamWriter xmlStreamWriter = fact.createXMLStreamWriter(out);
+    // create a transformer to convert DOM into StAX
+    Transformer xformer = TransformerFactory.newInstance().newTransformer();
+    Source domSource = new DOMSource(doc);
+    StAXResult staxResult = new StAXResult(xmlStreamWriter);
+    xformer.transform(domSource, staxResult);
