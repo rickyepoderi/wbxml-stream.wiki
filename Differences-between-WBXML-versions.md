@@ -72,7 +72,7 @@ zero = u_int8 // containing the value zero (0)
 changes:
 * charset added to the start element (version 0.2.0 correctly manages encodings).
 * The body is added instead of being 1*content (this is very weird and it is not managed by _wbxml_stream_).
-* opaque added as a content (version 0.2.0 throws an exception if an opaque tag is found parsing a document version 1.0 and in encoding the opaque is not used and warning message is logged).
+* opaque added as a content (version 0.2.0 throws an exception if an opaque tag is found parsing a document of version 1.0, in encoding the opaque is not used and warning message is logged if opaque defined and version 1.0).
 
 ### WBXML_VERSION_12 (SPEC-WBXML-19990616.pdf)
 
@@ -113,7 +113,7 @@ zero = u_int8 // containing the value zero (0)
 pageindex = u_int8
 ```
 changes:
-* switchPage added to element, attrStart, attrValue, extension (version 0.2.0 exception thrown if a switch is managed in versions previous to 1.2).
+* switchPage added to element, attrStart, attrValue, extension (version 0.2.0 throws an exception if a switch is found parsing or encoding in a document of version 1.1 or 1.0).
 * opaque added as attrValue (in parsing results into an exception, in encoding opaques are not used and a warning is thrown).
 
 ### WBXML_VERSION_13 (wap-192-wbxml-20010725-a.pdf)
