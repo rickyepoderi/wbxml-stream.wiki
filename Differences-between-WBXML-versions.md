@@ -113,7 +113,7 @@ zero = u_int8 // containing the value zero (0)
 pageindex = u_int8
 ```
 changes:
-* switchPage added to element, attrStart, attrValue, extension (version 0.2.0 throws an exception if a switch is found parsing or encoding in a document of version 1.1 or 1.0).
+* switchPage added to element, attrStart, attrValue, extension (version 0.2.0 throws an exception if a switch is found parsing or encoding a document of version 1.1 or 1.0).
 * opaque added as attrValue (in parsing results into an exception, in encoding opaques are not used and a warning is thrown).
 
 ### WBXML_VERSION_13 (wap-192-wbxml-20010725-a.pdf)
