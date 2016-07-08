@@ -173,29 +173,29 @@ Since version 0.2.0 the _wbxml-stream_ library let you specify the version (WBXM
 
 Version 0.3.0 of the library adds support for the filtered readers (stream and event). The filtered readers lets you to only report some events. The following example checks the implementation only returning the START_ELEMENT event of a _Si_ WBXML file containing the same XML presented at the beginning.
 
-        XMLInputFactory f = new WbXmlInputFactory();
-        XMLStreamReader reader = f.createXMLStreamReader(in);
-        StreamFilter filter = new StreamFilter() {
-            @Override
-            public boolean accept(XMLStreamReader reader) {
-                return reader.getEventType() == XMLStreamConstants.START_ELEMENT;
-            }
-        };
-        reader = f.createFilteredReader(reader, filter);
-        // it should be start document
-        Assert.assertEquals(XMLStreamConstants.START_DOCUMENT, reader.getEventType());
-        // read next => it should be "si"
-        Assert.assertEquals(XMLStreamConstants.START_ELEMENT, reader.next());
-        Assert.assertEquals("si", reader.getName().getLocalPart());
-        Assert.assertEquals(0, reader.getAttributeCount());
-        // next it should be "indication"
-        Assert.assertEquals(XMLStreamConstants.START_ELEMENT, reader.next());
-        Assert.assertEquals("indication", reader.getName().getLocalPart());
-        Assert.assertEquals(3, reader.getAttributeCount());
-        Assert.assertEquals("1999-06-25T15:23:15Z", reader.getAttributeValue(null, "created"));
-        Assert.assertEquals("http://www.xyz.com/email/123/abc.wml", reader.getAttributeValue(null, "href"));
-        Assert.assertEquals("1999-06-30T00:00:00Z", reader.getAttributeValue(null, "si-expires"));
-        Assert.assertEquals("You have 4 new emails", reader.getElementText());
-        Assert.assertEquals(XMLStreamConstants.END_ELEMENT, reader.getEventType());
-        // no more start elements
-        Assert.assertFalse(reader.hasNext());
+    XMLInputFactory f = new WbXmlInputFactory();
+    XMLStreamReader reader = f.createXMLStreamReader(in);
+    StreamFilter filter = new StreamFilter() {
+        @Override
+        public boolean accept(XMLStreamReader reader) {
+            return reader.getEventType() == XMLStreamConstants.START_ELEMENT;
+        }
+    };
+    reader = f.createFilteredReader(reader, filter);
+    // it should be start document
+    Assert.assertEquals(XMLStreamConstants.START_DOCUMENT, reader.getEventType());
+    // read next => it should be "si"
+    Assert.assertEquals(XMLStreamConstants.START_ELEMENT, reader.next());
+    Assert.assertEquals("si", reader.getName().getLocalPart());
+    Assert.assertEquals(0, reader.getAttributeCount());
+    // next it should be "indication"
+    Assert.assertEquals(XMLStreamConstants.START_ELEMENT, reader.next());
+    Assert.assertEquals("indication", reader.getName().getLocalPart());
+    Assert.assertEquals(3, reader.getAttributeCount());
+    Assert.assertEquals("1999-06-25T15:23:15Z", reader.getAttributeValue(null, "created"));
+    Assert.assertEquals("http://www.xyz.com/email/123/abc.wml", reader.getAttributeValue(null, "href"));
+    Assert.assertEquals("1999-06-30T00:00:00Z", reader.getAttributeValue(null, "si-expires"));
+    Assert.assertEquals("You have 4 new emails", reader.getElementText());
+    Assert.assertEquals(XMLStreamConstants.END_ELEMENT, reader.getEventType());
+    // no more start elements
+    Assert.assertFalse(reader.hasNext());
