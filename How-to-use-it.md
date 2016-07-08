@@ -174,7 +174,7 @@ Since version 0.2.0 the _wbxml-stream_ library let you specify the version (WBXM
 Version 0.3.0 of the library adds support for the filtered readers (stream and event). The filtered readers lets you to only report some events. The following example checks the implementation only returning the START_ELEMENT event of a _Si_ WBXML file containing the same XML presented at the beginning.
 
     XMLInputFactory f = new WbXmlInputFactory();
-    XMLStreamReader reader = f.createXMLStreamReader(in);
+    XMLStreamReader reader = f.createXMLStreamReader(new FileInputStream("si-001.wbxml"));
     StreamFilter filter = new StreamFilter() {
         @Override
         public boolean accept(XMLStreamReader reader) {
