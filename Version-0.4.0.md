@@ -6,7 +6,7 @@ Remember that WBXML needs some definitions to work. Right now the library includ
 
 * This version adds a lot of new languages (wta-wml 1.2, devinf 1.0, syncml 1.0, wv-csp 1.2, wml 1.X,...) in order to be on parity with _libwbxml_ library. Sadly there are very few tests for the new languages (at least one xml and one wbxml sample document is tested for every language), so take care if you need to use them.
 
-* The library adds support for WBXML extensions. Until this version those extensions were partially covered and, mainly, bad understood. This version gives full coverage although interface definitions can be improved (but in order to do that API breakage is needed, for the moment this version respects previous interfaces and definitions).
+* The library adds support for [WBXML extensions](/rickyepoderi/wbxml-stream/wiki/WBXML-extensions). Until this version those extensions were partially covered and, mainly, bad understood. This version gives full coverage although interface definitions can be improved (but in order to do that API breakage is needed, for the moment this version respects previous interfaces and definitions).
 
 * Some minor fixes.
 
