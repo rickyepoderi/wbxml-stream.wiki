@@ -11,7 +11,7 @@ index = mb_u_int32 // integer index into string table.
 So there are three different types of extensions:
 
 * EXT_I extensions (tokens EXT_I_0=0x40, EXT_I_1=0x41 and EXT_I_2=0x42). Those extensions are just the token and a character string associated.
-* EXT_T extensions (tokens EXT_T_0=0x80, EXT_T_1=0x81 and EXT_T_2=0x82). The T extensions are the token and a number associated (the number is meant to reference a string in the string table but it should be used for any other purpose).
+* EXT_T extensions (tokens EXT_T_0=0x80, EXT_T_1=0x81 and EXT_T_2=0x82). The T extensions are the token and a number associated (the number is meant to reference a string in the [string table](/rickyepoderi/wbxml-stream/wiki/The String Table or STRTBL) or STRTBL) but it should be used for any other purpose).
 * EXT tokens (tokens EXT_0=0xC0, EXT_1=0xC1 and EXT_2=0xC2). The EXT extensions are just the token (no string or any other information is associated).
 
 The WBXML specification gives no meaning or interpretation for the extensions, they can be used for a specific language for whatever it wants. An extension can be found in any element value or attribute. It is another extensible aspect of the standard that can be used for a specific language.
