@@ -68,6 +68,10 @@ Finally some extensions are defined. Because all the links have some common part
     wbxml.ext.com=0x08
     wbxml.ext.com.value=.com
 
+Although _wbxml-stream_ library manages those extensions by default you have to think that this is a specific feature in your language (it is better to not include extension tokens in a definition if you want any other WBXML library to handle your documents). Since version 0.4.0 the default EXT_0 handle class should be added in order to parse those extensions:
+
+    wbxml.extension.EXT_T=es.rickyepoderi.wbxml.document.opaque.DefaultExtTExtension
+ 
 And that is all. The new definition is complete. A properties file _wbxml.bookmark.properties_ with those keys and values is created and placed in directory _sample/bookmark/definition_ inside my home directory. This way if I invoke the **Xml2WbXml** command including my home in the classpath and redefining definitions path, only my new definition appears:
 
     $ java -cp target/wbxml-stream-0.1.0.jar:/home/ricky \
