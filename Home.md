@@ -18,3 +18,4 @@ The progress of the project is commented [in my blog](http://blogs.nologin.es/ri
 * [Version 0.1.0](https://github.com/rickyepoderi/wbxml-stream/wiki/Version-0.1.0) (Sep 25 2013)
 * [Version 0.2.0](https://github.com/rickyepoderi/wbxml-stream/wiki/Version-0.2.0) (Jun 5 2016)
 * [Version 0.3.0](https://github.com/rickyepoderi/wbxml-stream/wiki/Version-0.3.0) (Jul 9 2016)
+* [Version 0.4.0](https://github.com/rickyepoderi/wbxml-stream/wiki/Version-0.4.0) (Jul 30 2016)
